@@ -1,0 +1,54 @@
+name: 'GitHub Repo Health'
+description: 'Score repository health and generate Markdown, JSON and SVG reports. No API keys needed.'
+author: 'YOUR_USERNAME'
+branding:
+  icon: 'activity'
+  color: 'green'
+
+inputs:
+  fail-on-score-below:
+    description: 'Fail the step when the score is below this value (0-100). 0 disables.'
+    default: '0'
+  analyze-documentation:
+    description: 'Analyze documentation (true or false).'
+    default: 'true'
+  analyze-testing:
+    description: 'Analyze testing (true or false).'
+    default: 'true'
+  analyze-cicd:
+    description: 'Analyze CI/CD configuration (true or false).'
+    default: 'true'
+  analyze-dependencies:
+    description: 'Analyze dependency files (true or false).'
+    default: 'true'
+  analyze-maintenance:
+    description: 'Analyze repository metadata via the GitHub API (true or false).'
+    default: 'true'
+  report-format:
+    description: 'Report files to write: markdown, json or both.'
+    default: 'both'
+  upload-report:
+    description: 'Upload the reports and badge as a workflow artifact (true or false).'
+    default: 'true'
+  comment-on-pr:
+    description: 'Comment on same-repository pull requests. Needs pull-requests: write.'
+    default: 'false'
+  github-token:
+    description: 'Token used to read repository metadata and, if enabled, to comment.'
+    default: ${{ github.token }}
+
+outputs:
+  score:
+    description: 'Overall score from 0 to 100.'
+  grade:
+    description: 'Letter grade: A, B, C, D or F.'
+  report-path:
+    description: 'Path to the Markdown report (empty when report-format is json).'
+  json-path:
+    description: 'Path to the JSON report (empty when report-format is markdown).'
+  findings-count:
+    description: 'Number of failed or partially passed checks.'
+
+runs:
+  using: 'node24'
+  main: 'dist/index.js'
